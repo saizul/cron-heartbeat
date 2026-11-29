@@ -1,0 +1,8 @@
+# /etc/systemd/system/backup.service, triggered by a .timer unit.
+[Unit]
+Description=Nightly backup reported to cron-heartbeat
+
+[Service]
+Type=oneshot
+Environment=CRON_HEARTBEAT_PING_URL=https://hb.example.com/ping/<uuid>
+ExecStart=/usr/local/bin/cron-heartbeat wrap --send-output -- /usr/local/bin/backup.sh

@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. cron-heartbeat checks add ...
+        2. curl .../ping/<uuid>
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `cron-heartbeat --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: How do you run it?
+      options: [Docker / compose, pip install, from source, other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove tokens, webhook URLs and ping UUIDs before pasting.
+      render: text

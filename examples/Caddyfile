@@ -1,0 +1,4 @@
+# TLS reverse proxy in front of cron-heartbeat (docker compose maps it to 127.0.0.1:8000).
+hb.example.com {
+	reverse_proxy 127.0.0.1:8000
+}

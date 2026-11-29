@@ -1,0 +1,13 @@
+services:
+  cron-heartbeat:
+    build: .
+    image: cron-heartbeat:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"   # put a TLS reverse proxy (Caddy, nginx) in front
+    volumes:
+      - heartbeat-data:/data
+
+volumes:
+  heartbeat-data:

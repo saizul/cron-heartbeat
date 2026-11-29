@@ -1,0 +1,9 @@
+# Plain curl: success ping after the job, exit code if it fails.
+# -fsS: fail on HTTP errors, quiet, show errors. -m 10: 10 s timeout. --retry 3: retry network errors.
+0 3 * * * /usr/local/bin/backup.sh && curl -fsS -m 10 --retry 3 https://hb.example.com/ping/<uuid> > /dev/null
+
+# Report the real exit status (0 = success, anything else = failure):
+15 * * * * /usr/local/bin/sync.sh; curl -fsS -m 10 --retry 3 https://hb.example.com/ping/<uuid>/$? > /dev/null
+
+# With the wrapper: start + success/failure + duration + last 10 KB of output.
+30 2 * * * cron-heartbeat wrap --send-output --url https://hb.example.com/ping/<uuid> -- /usr/local/bin/db-dump.sh
